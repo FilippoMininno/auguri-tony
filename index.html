@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Buon Natale, zia Tony!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--notte:#14264a;--neve:#f3f7fc;--rosso:#c0283a;--oro:#f2bd52;--abete:#1f5c4a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--notte);color:var(--neve);font:400 1.1rem/1.6 Figtree,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+h1,h2,.citta{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.15}
+header{padding:2.5rem 1.25rem 0}
+h1{font-size:clamp(2.4rem,11vw,4.5rem)}
+header p{max-width:30rem;margin:1rem auto 0}
+.scena{display:block;width:100%;height:auto;max-width:900px;margin:1rem auto 0}
+.mezzo{display:none}
+body[data-mezzo=aereo] .m-aereo,body[data-mezzo=treno] .m-treno,body[data-mezzo=autobus] .m-autobus{display:inline}
+.viaggia{animation:viaggio 11s linear infinite}
+@keyframes viaggio{from{transform:translateX(-200px)}to{transform:translateX(620px)}}
+.terra{background:var(--neve);color:var(--notte);padding:1.5rem 1.25rem 3.5rem}
+h2{font-size:1.7rem;margin-bottom:1rem}
+.scelta{display:flex;gap:.6rem;justify-content:center;max-width:26rem;margin:0 auto 1.75rem;border:0}
+.scelta label{flex:1;cursor:pointer}
+.scelta input{position:absolute;opacity:0}
+.scelta span{display:block;border:2px solid var(--notte);border-radius:999px;padding:.55rem .25rem;font-weight:600}
+.scelta input:checked+span{background:var(--notte);color:var(--neve)}
+.scelta input:focus-visible+span{outline:3px solid var(--rosso);outline-offset:2px}
+.biglietto{max-width:26rem;margin:0 auto;background:var(--rosso);color:#fff;border-radius:18px;text-align:left;filter:drop-shadow(0 10px 14px #14264a40)}
+.alto{padding:1.4rem 1.5rem}
+.tratta{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.citta{font-size:clamp(1.35rem,6.5vw,2rem)}
+.tratta i{flex:1;border-top:3px dotted var(--oro)}
+.strappo{position:relative;border-top:2px dashed #ffffffb0}
+.strappo:before,.strappo:after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--neve)}
+.strappo:before{left:-12px}.strappo:after{right:-12px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:1.4rem 1.5rem}
+dt{font-size:.85rem;color:#ffd9a0}dd{font-weight:700;line-height:1.35}
+.bottone{display:inline-block;margin-top:2rem;background:var(--abete);color:#fff;text-decoration:none;font-weight:700;padding:.9rem 1.5rem;border-radius:999px}
+.firma{margin:2.5rem auto 0;max-width:28rem;font-family:"Young Serif",Georgia,serif;font-size:1.3rem}
+.fiocco{position:fixed;top:-10px;border-radius:50%;background:#fff;opacity:.7;pointer-events:none;animation:cade linear infinite}
+@keyframes cade{to{transform:translate(30px,105vh)}}
+@media (prefers-reduced-motion:reduce){.fiocco{display:none}.viaggia{animation:none;transform:translateX(190px)}}
+/* aereo: carta d'imbarco */
+[data-mezzo=aereo] .biglietto{background:#fff;color:var(--notte);border-radius:14px}
+[data-mezzo=aereo] .alto{background:#1d5fa8;color:#fff;border-radius:14px 14px 0 0}
+[data-mezzo=aereo] .tratta i{border-color:#fff}
+[data-mezzo=aereo] .strappo{border-color:#14264a70}
+[data-mezzo=aereo] dt{color:#1d5fa8}
+[data-mezzo=aereo] .coda{height:46px;margin:0 1.5rem 1.2rem;background:repeating-linear-gradient(90deg,var(--notte) 0 2px,#0000 2px 5px,var(--notte) 5px 9px,#0000 9px 11px,var(--notte) 11px 12px,#0000 12px 17px)}
+/* treno: cartoncino rosso con fascia dorata */
+[data-mezzo=treno] .coda{height:14px;background:repeating-linear-gradient(135deg,var(--oro) 0 14px,#0000 14px 28px);border-radius:0 0 18px 18px}
+/* autobus: tagliando verde con bordo a zigzag */
+[data-mezzo=autobus] .biglietto{background:var(--abete);border-radius:4px 4px 0 0;text-align:center}
+[data-mezzo=autobus] .tratta{flex-direction:column;gap:.2rem;margin-top:.4rem}
+[data-mezzo=autobus] .tratta i{flex:none;height:1.6rem;border:0;border-left:3px dotted var(--oro)}
+[data-mezzo=autobus] dt{color:var(--oro)}
+[data-mezzo=autobus] .coda{height:10px;background:radial-gradient(circle at 50% 100%,var(--neve) 7px,#0000 8px) 0 0/20px 10px round}
+.luci{display:flex;justify-content:space-between;max-width:22rem;margin:-1rem auto 1rem;border-top:2px solid #ffffff55}
+.luci i{width:9px;height:13px;border-radius:50%;background:var(--oro);margin-top:2px;box-shadow:0 0 9px currentColor;color:var(--oro)}
+.luci i:nth-child(3n+2){background:#e8495b;color:#e8495b}
+.luci i:nth-child(3n){background:#3f9b78;color:#3f9b78}
+header .da{display:flex;justify-content:center;align-items:center;gap:.8rem;font-family:"Young Serif",Georgia,serif;font-size:1.3rem;margin-top:.6rem}
+.deco{width:28px;height:35px}
+</style>
+</head>
+<body data-mezzo="treno">
+<header>
+  <div class="luci" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Buon Natale,<br>zia Tony!</h1>
+  <p class="da"><svg class="deco" viewBox="0 0 24 30" aria-hidden="true"><path fill="#3f9b78" d="M12 4l7 9h-3l6 8h-20l6-8H5Z"/><path fill="#a9744f" d="M10 21h4v6h-4z"/><path fill="#f2bd52" d="M12 0l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z"/><g fill="#e8495b"><circle cx="10" cy="12" r="1.3"/><circle cx="15" cy="17" r="1.3"/><circle cx="7" cy="19" r="1.3"/></g></svg><span>da Filippo</span><svg class="deco" viewBox="0 0 24 30" aria-hidden="true"><path fill="#e8495b" d="M3 14h18v13H3zM2 10h20v5H2z"/><path fill="#f2bd52" d="M10.5 10h3v17h-3z"/><path fill="none" stroke="#f2bd52" stroke-width="2" d="M12 10C3 8 7 1 12 10c5-9 9-2 0 0"/></svg></p>
+  <p>Questo è il mio dono per te, con tantissimi auguri.</p>
+  <p>Quest'anno il tuo regalo non lo trovi sotto l'albero: sarà un viaggio da Milano per venirmi a trovare a Lussemburgo.</p>
+  <p>Ti piace l'idea? A me tantissimo!</p>
+</header>
+
+<svg class="scena" viewBox="0 0 420 210" role="img" aria-label="Un viaggio nella notte dal Duomo di Milano a Lussemburgo">
+  <circle cx="340" cy="38" r="17" fill="#f2bd52"/><circle cx="348" cy="32" r="16" fill="#14264a"/>
+  <path d="M0 165Q90 120 190 158T420 142V210H0Z" fill="#2b4472"/>
+  <!-- Duomo di Milano -->
+  <g fill="#c9d6ec"><path d="M14 175V135l8-20 3 17 8-26 4 23 8-40 2-17 2 17 8 40 4-23 8 26 3-17 8 20v40Z"/></g>
+  <!-- Lussemburgo: torri sulla rocca -->
+  <g fill="#c9d6ec"><path d="M322 175V128h14v-16l9-22 9 22v24h14v-32l8-20 8 20v32h14v39Z"/></g>
+  <g fill="#f2bd52"><path d="M43 150h8v14h-8zM342 120h6v9h-6zM373 112h6v9h-6zM332 146h6v9h-6zM390 148h6v9h-6z"/></g>
+  <path d="M0 175Q210 166 420 175V210H0Z" fill="#f3f7fc"/>
+  <g class="viaggia">
+    <g class="mezzo m-treno" transform="translate(0 150)">
+      <rect width="42" height="22" rx="4" fill="#c0283a"/><rect x="45" width="42" height="22" rx="4" fill="#c0283a"/><path d="M90 0h28q18 4 20 22H90Z" fill="#c0283a"/>
+      <path fill="#ffe3a3" d="M6 5h9v8H6zM19 5h9v8h-9zM51 5h9v8h-9zM64 5h9v8h-9zM96 5h9v8h-9zM110 5h9l4 8h-13z"/>
+      <g fill="#14264a"><circle cx="9" cy="23" r="4"/><circle cx="33" cy="23" r="4"/><circle cx="54" cy="23" r="4"/><circle cx="78" cy="23" r="4"/><circle cx="99" cy="23" r="4"/><circle cx="126" cy="23" r="4"/></g>
+    </g>
+    <g class="mezzo m-autobus" transform="translate(0 143)">
+      <rect width="92" height="30" rx="8" fill="#1f5c4a"/><path fill="#ffe3a3" d="M7 6h13v11H7zM25 6h13v11H25zM43 6h13v11H43zM61 6h13v11H61zM79 6h9l3 11H79z"/>
+      <g fill="#14264a" stroke="#f3f7fc" stroke-width="2"><circle cx="20" cy="30" r="7"/><circle cx="72" cy="30" r="7"/></g>
+    </g>
+    <g class="mezzo m-aereo" transform="translate(0 55)">
+      <path d="M0 0h10l10 12h28L32-16h9l32 28h17q14 6 0 13H18Q6 22 0 0Z" fill="#fff"/><path d="M38 18h20L40 42h-10Z" fill="#c0283a"/>
+      <path fill="#14264a" d="M76 15h8v4h-8zM62 15h6v4h-6zM50 15h6v4h-6z"/>
+    </g>
+  </g>
+</svg>
+
+<main class="terra">
+  <h2>Come vuoi venire?</h2>
+  <fieldset class="scelta" aria-label="Scegli il mezzo">
+    <label><input type="radio" name="mezzo" value="aereo"><span>Aereo</span></label>
+    <label><input type="radio" name="mezzo" value="treno" checked><span>Treno</span></label>
+    <label><input type="radio" name="mezzo" value="autobus"><span>Autobus</span></label>
+  </fieldset>
+
+  <div class="biglietto" aria-live="polite">
+    <div class="alto">
+      <p id="tipo">Biglietto del treno</p>
+      <div class="tratta"><span class="citta">Milano</span><i></i><span class="citta">Lussemburgo</span></div>
+    </div>
+    <div class="strappo"></div>
+    <dl>
+      <div><dt>Passeggera</dt><dd>Zia Tony</dd></div>
+      <div><dt id="dove">Binario</dt><dd id="posto">12</dd></div>
+      <div><dt>Quando</dt><dd>Quando vuoi tu</dd></div>
+      <div><dt>Ad aspettarti</dt><dd>Filippo, con un grande abbraccio</dd></div>
+    </dl>
+    <div class="coda" aria-hidden="true"></div>
+  </div>
+
+  <a class="bottone" id="invia" target="_blank" rel="noopener">Mandami la tua scelta su WhatsApp</a>
+  <p class="firma">Non vedo l'ora di averti qui.<br>Con tanto affetto, buone feste!<br>Filippo</p>
+</main>
+
+<script>
+const biglietti={aereo:["Carta d'imbarco","Gate","B25"],treno:["Biglietto del treno","Binario","12"],autobus:["Biglietto dell'autobus","Fermata","Casa di Filippo"]};
+const nomi={aereo:"in aereo",treno:"in treno",autobus:"in autobus"};
+function scegli(m){
+  document.body.dataset.mezzo=m;
+  ["tipo","dove","posto"].forEach((id,i)=>document.getElementById(id).textContent=biglietti[m][i]);
+  document.getElementById("invia").href="https://wa.me/?text="+encodeURIComponent("Buon Natale! Ho aperto il tuo regalo: vengo a Lussemburgo "+nomi[m]+" 🎄");
+}
+document.querySelectorAll("input[name=mezzo]").forEach(i=>i.onchange=()=>scegli(i.value));
+scegli(document.querySelector("input:checked").value);
+for(let n=0;n<40;n++){
+  const f=document.createElement("div"),d=2+Math.random()*4;
+  f.className="fiocco";f.setAttribute("aria-hidden","true");
+  f.style.cssText=`left:${Math.random()*100}%;width:${d}px;height:${d}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;
+  document.body.append(f);
+}
+</script>
+</body>
+</html>
